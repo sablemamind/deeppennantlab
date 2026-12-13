@@ -35,16 +35,33 @@ void sum_squares() {
     (void)acc;
 }
 
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
+void merge_text() {
+    std::string a = "quiet";
+    std::string b = "stone";
+    std::string joined = a + "_" + b;
+    (void)joined;
+}
+
 extern "C" int brisk_ember();
-extern "C" void placid_prism();
-extern "C" void silver_fjord();
+extern "C" void ivory_thorn();
+extern "C" void cedar_maple();
+extern "C" void mellow_crescent();
 
 int main() {
     fibonacci_step();
     count_down();
     least_multiple();
     sum_squares();
-    placid_prism();
-    silver_fjord();
+    double_value();
+    merge_text();
+    ivory_thorn();
+    cedar_maple();
+    mellow_crescent();
     return brisk_ember();
 }
