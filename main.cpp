@@ -48,10 +48,24 @@ void merge_text() {
     (void)joined;
 }
 
+void alternate_sum() {
+    int acc = 0;
+    for (int i = 1; i <= 12; ++i) {
+        if (i % 2 == 0) acc += i; else acc -= i;
+    }
+    (void)acc;
+}
+
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
+
 extern "C" int brisk_ember();
-extern "C" void ivory_thorn();
-extern "C" void cedar_maple();
-extern "C" void mellow_crescent();
+extern "C" void still_marble();
+extern "C" void clever_grove();
+extern "C" void golden_hollow();
 
 int main() {
     fibonacci_step();
@@ -60,8 +74,10 @@ int main() {
     sum_squares();
     double_value();
     merge_text();
-    ivory_thorn();
-    cedar_maple();
-    mellow_crescent();
+    alternate_sum();
+    shift_left();
+    still_marble();
+    clever_grove();
+    golden_hollow();
     return brisk_ember();
 }
