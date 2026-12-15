@@ -62,6 +62,19 @@ void shift_left() {
     (void)shifted;
 }
 
+void geometric_sum() {
+    int acc = 0;
+    int term = 1;
+    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
+    (void)acc;
+}
+
+void text_length() {
+    std::string text = "cascade";
+    std::size_t n = text.size();
+    (void)n;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -76,8 +89,11 @@ int main() {
     merge_text();
     alternate_sum();
     shift_left();
+    geometric_sum();
+    text_length();
     still_marble();
     clever_grove();
     golden_hollow();
+    return brisk_ember();
     return brisk_ember();
 }
