@@ -75,6 +75,28 @@ void text_length() {
     (void)n;
 }
 
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}
+
+void digit_product() {
+    int n = 2345;
+    int product = 1;
+    while (n > 0) {
+        product *= (n % 10);
+        n /= 10;
+    }
+    (void)product;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -91,9 +113,12 @@ int main() {
     shift_left();
     geometric_sum();
     text_length();
+    fibonacci_sum();
+    digit_product();
     still_marble();
     clever_grove();
     golden_hollow();
+    return brisk_ember();
     return brisk_ember();
     return brisk_ember();
 }
