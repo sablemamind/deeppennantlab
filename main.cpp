@@ -144,6 +144,20 @@ void factorial_sum() {
     (void)acc;
 }
 
+void pick_max() {
+    int a = 17, b = 42, c = 8;
+    int m = a;
+    if (b > m) m = b;
+    if (c > m) m = c;
+    (void)m;
+}
+
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -168,9 +182,12 @@ int main() {
     digit_sum();
     integer_sqrt();
     factorial_sum();
+    pick_max();
+    small_factorial();
     still_marble();
     clever_grove();
     golden_hollow();
+    return brisk_ember();
     return brisk_ember();
     return brisk_ember();
     return brisk_ember();
