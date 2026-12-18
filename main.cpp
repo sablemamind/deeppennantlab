@@ -164,6 +164,20 @@ void small_factorial() {
     (void)result;
 }
 
+void max_of_two() {
+    int a = 33, b = 57;
+    int m = (a > b) ? a : b;
+    (void)m;
+}
+
+void sum_odds() {
+    int acc = 0;
+    for (int i = 1; i <= 10; ++i) {
+        if (i % 2 != 0) acc += i;
+    }
+    (void)acc;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -191,9 +205,12 @@ int main() {
     min_of_two();
     pick_max();
     small_factorial();
+    max_of_two();
+    sum_odds();
     still_marble();
     clever_grove();
     golden_hollow();
+    return brisk_ember();
     return brisk_ember();
     return brisk_ember();
     return brisk_ember();
