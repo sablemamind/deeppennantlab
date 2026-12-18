@@ -158,12 +158,6 @@ void pick_max() {
     (void)m;
 }
 
-void small_factorial() {
-    int result = 1;
-    for (int i = 1; i <= 6; ++i) result *= i;
-    (void)result;
-}
-
 void max_of_two() {
     int a = 33, b = 57;
     int m = (a > b) ? a : b;
@@ -242,7 +236,6 @@ int main() {
     factorial_sum();
     min_of_two();
     pick_max();
-    small_factorial();
     max_of_two();
     sum_odds();
     evaluate_reverse_polish();
@@ -250,6 +243,7 @@ int main() {
     still_marble();
     clever_grove();
     golden_hollow();
+    return brisk_ember();
     return brisk_ember();
     return brisk_ember();
     return brisk_ember();
