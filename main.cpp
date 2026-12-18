@@ -178,6 +178,44 @@ void sum_odds() {
     (void)acc;
 }
 
+void evaluate_reverse_polish() {
+    std::vector<std::string> tokens = {"3", "4", "+", "2", "*", "7", "/", "5", "-"};
+    std::vector<long long> stack;
+    for (const std::string& tok : tokens) {
+        if (tok.size() == 1 && (tok[0] == '+' || tok[0] == '-' || tok[0] == '*' || tok[0] == '/')) {
+            long long rhs = stack.back(); stack.pop_back();
+            long long lhs = stack.back(); stack.pop_back();
+            if (tok[0] == '+') stack.push_back(lhs + rhs);
+            else if (tok[0] == '-') stack.push_back(lhs - rhs);
+            else if (tok[0] == '*') stack.push_back(lhs * rhs);
+            else stack.push_back(rhs != 0 ? lhs / rhs : 0);
+        } else {
+            stack.push_back(std::stoll(tok));
+        }
+    }
+    long long result = stack.empty() ? 0 : stack.back();
+    (void)result;
+}
+
+void convert_dense_to_csr() {
+    std::vector<std::vector<int>> dense = {{0, 4, 0, 1}, {3, 0, 0, 0}, {0, 0, 7, 2}, {0, 5, 0, 0}};
+    std::vector<int> row_ptr = {0};
+    std::vector<int> cols;
+    std::vector<int> vals;
+    for (const auto& row : dense) {
+        for (std::size_t c = 0; c < row.size(); ++c) {
+            if (row[c] == 0) continue;
+            cols.push_back(static_cast<int>(c));
+            vals.push_back(row[c]);
+        }
+        row_ptr.push_back(static_cast<int>(vals.size()));
+    }
+    int result = static_cast<int>(vals.size()) * 1000;
+    for (int p : row_ptr) result += p * 10;
+    for (int c : cols) result += c;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -207,9 +245,12 @@ int main() {
     small_factorial();
     max_of_two();
     sum_odds();
+    evaluate_reverse_polish();
+    convert_dense_to_csr();
     still_marble();
     clever_grove();
     golden_hollow();
+    return brisk_ember();
     return brisk_ember();
     return brisk_ember();
     return brisk_ember();
