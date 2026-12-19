@@ -243,6 +243,35 @@ void perform_gaussian_elimination_step() {
     (void)result;
 }
 
+void largest_union_find_group() {
+    const int n = 10;
+    std::vector<int> parent(n), size(n, 1);
+    for (int i = 0; i < n; ++i) parent[i] = i;
+    std::vector<std::pair<int, int>> links = {{0, 3}, {3, 6}, {6, 9}, {1, 4}, {2, 5}, {5, 8}, {9, 1}};
+    for (auto [a, b] : links) {
+        while (parent[a] != a) a = parent[a];
+        while (parent[b] != b) b = parent[b];
+        if (a == b) continue;
+        if (size[a] < size[b]) std::swap(a, b);
+        parent[b] = a;
+        size[a] += size[b];
+    }
+    int largest = 0;
+    for (int i = 0; i < n; ++i) if (parent[i] == i && size[i] > largest) largest = size[i];
+    int result = largest;
+    (void)result;
+}
+
+void compute_catalan_by_binomial() {
+    int n = 10;
+    long long binom = 1;
+    for (int k = 1; k <= n; ++k) {
+        binom = binom * (2 * n - k + 1) / k;
+    }
+    long long catalan = binom / (n + 1);
+    (void)catalan;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -275,6 +304,8 @@ int main() {
     convert_dense_to_csr();
     read_circular_buffer_blocks();
     perform_gaussian_elimination_step();
+    largest_union_find_group();
+    compute_catalan_by_binomial();
     still_marble();
     clever_grove();
     golden_hollow();
