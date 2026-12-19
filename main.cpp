@@ -272,6 +272,38 @@ void compute_catalan_by_binomial() {
     (void)catalan;
 }
 
+void count_substring_occurrences_overlap() {
+    std::string text = "aaaaa", pattern = "aa";
+    int overlapping = 0, non_overlapping = 0;
+    for (std::size_t i = 0; i + pattern.size() <= text.size(); ++i)
+        if (text.compare(i, pattern.size(), pattern) == 0) ++overlapping;
+    std::size_t pos = text.find(pattern);
+    while (pos != std::string::npos) {
+        ++non_overlapping;
+        pos = text.find(pattern, pos + pattern.size());
+    }
+    (void)overlapping;
+    (void)non_overlapping;
+}
+
+void valid_parentheses_sequence() {
+    std::string brackets = "{[()()]}([])";
+    std::string stack;
+    bool valid = true;
+    for (char c : brackets) {
+        if (c == '(' || c == '[' || c == '{') {
+            stack.push_back(c);
+        } else {
+            if (stack.empty()) { valid = false; break; }
+            char top = stack.back();
+            stack.pop_back();
+            if ((c == ')' && top != '(') || (c == ']' && top != '[') || (c == '}' && top != '{')) { valid = false; break; }
+        }
+    }
+    if (!stack.empty()) valid = false;
+    (void)valid;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -306,6 +338,8 @@ int main() {
     perform_gaussian_elimination_step();
     largest_union_find_group();
     compute_catalan_by_binomial();
+    count_substring_occurrences_overlap();
+    valid_parentheses_sequence();
     still_marble();
     clever_grove();
     golden_hollow();
