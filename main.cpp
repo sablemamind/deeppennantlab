@@ -210,6 +210,39 @@ void convert_dense_to_csr() {
     (void)result;
 }
 
+void read_circular_buffer_blocks() {
+    const int capacity = 6;
+    std::vector<int> ring = {1, 2, 3, 4, 5, 6};
+    int tail = 4;
+    int consumed_sum = 0;
+    std::vector<int> requests = {3, 4, 2, 5};
+    for (int want : requests) {
+        int got = 0;
+        while (got < want && got < capacity) {
+            consumed_sum += ring[tail];
+            ring[tail] = 0;
+            tail = (tail + 1) % capacity;
+            got++;
+        }
+    }
+    int result = consumed_sum;
+    (void)result;
+}
+
+void perform_gaussian_elimination_step() {
+    double aug[3][4] = {{2, 1, -1, 8}, {-3, -1, 2, -11}, {-2, 1, 2, -3}};
+    int pivot = 0;
+    for (int r = pivot + 1; r < 3; ++r) {
+        double factor = aug[r][pivot] / aug[pivot][pivot];
+        for (int c = pivot; c < 4; ++c) aug[r][c] -= factor * aug[pivot][c];
+    }
+    double x3 = aug[2][3] / aug[2][2];
+    double x2 = (aug[1][3] - aug[1][2] * x3) / aug[1][1];
+    double x1 = (aug[0][3] - aug[0][2] * x3 - aug[0][1] * x2) / aug[0][0];
+    double result = x1 * 100 + x2 * 10 + x3;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -240,21 +273,10 @@ int main() {
     sum_odds();
     evaluate_reverse_polish();
     convert_dense_to_csr();
+    read_circular_buffer_blocks();
+    perform_gaussian_elimination_step();
     still_marble();
     clever_grove();
     golden_hollow();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
-    return brisk_ember();
     return brisk_ember();
 }
