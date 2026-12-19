@@ -304,6 +304,41 @@ void valid_parentheses_sequence() {
     (void)valid;
 }
 
+void measure_elias_omega_length() {
+    unsigned int values[4] = {1u, 2u, 9u, 100u};
+    int total = 0;
+    for (unsigned int v : values) {
+        int length = 1;
+        while (v > 1u) {
+            int bits = 0;
+            for (unsigned int t = v; t != 0u; t >>= 1) ++bits;
+            length += bits;
+            v = static_cast<unsigned int>(bits - 1);
+        }
+        total += length;
+    }
+    int result = total;
+    (void)result;
+}
+
+void check_array_sorted_flags() {
+    std::vector<std::vector<int>> cases = {{1, 2, 2, 3}, {5, 4, 3}, {9, 7, 7, 2}, {4, 1, 5}};
+    int ascending = 0, descending = 0, unsorted = 0;
+    for (const auto& c : cases) {
+        bool asc = true, desc = true;
+        for (std::size_t i = 1; i < c.size(); ++i) {
+            if (c[i] < c[i - 1]) asc = false;
+            if (c[i] > c[i - 1]) desc = false;
+        }
+        if (asc) ++ascending;
+        if (desc) ++descending;
+        if (!asc && !desc) ++unsorted;
+    }
+    (void)ascending;
+    (void)descending;
+    (void)unsorted;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -340,6 +375,8 @@ int main() {
     compute_catalan_by_binomial();
     count_substring_occurrences_overlap();
     valid_parentheses_sequence();
+    measure_elias_omega_length();
+    check_array_sorted_flags();
     still_marble();
     clever_grove();
     golden_hollow();
