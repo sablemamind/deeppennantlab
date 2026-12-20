@@ -150,14 +150,6 @@ void min_of_two() {
     (void)m;
 }
 
-void pick_max() {
-    int a = 17, b = 42, c = 8;
-    int m = a;
-    if (b > m) m = b;
-    if (c > m) m = c;
-    (void)m;
-}
-
 void max_of_two() {
     int a = 33, b = 57;
     int m = (a > b) ? a : b;
@@ -364,7 +356,6 @@ int main() {
     integer_sqrt();
     factorial_sum();
     min_of_two();
-    pick_max();
     max_of_two();
     sum_odds();
     evaluate_reverse_polish();
