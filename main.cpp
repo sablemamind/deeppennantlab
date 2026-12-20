@@ -11,12 +11,6 @@ void fibonacci_step() {
     (void)f1;
 }
 
-void count_down() {
-    int acc = 0;
-    for (int i = 8; i > 0; --i) acc += i;
-    (void)acc;
-}
-
 void least_multiple() {
     int a = 6, b = 8;
     int x = a, y = b;
@@ -236,16 +230,6 @@ void largest_union_find_group() {
     (void)result;
 }
 
-void compute_catalan_by_binomial() {
-    int n = 10;
-    long long binom = 1;
-    for (int k = 1; k <= n; ++k) {
-        binom = binom * (2 * n - k + 1) / k;
-    }
-    long long catalan = binom / (n + 1);
-    (void)catalan;
-}
-
 void count_substring_occurrences_overlap() {
     std::string text = "aaaaa", pattern = "aa";
     int overlapping = 0, non_overlapping = 0;
@@ -320,7 +304,6 @@ extern "C" void golden_hollow();
 
 int main() {
     fibonacci_step();
-    count_down();
     least_multiple();
     double_value();
     merge_text();
@@ -343,7 +326,6 @@ int main() {
     read_circular_buffer_blocks();
     perform_gaussian_elimination_step();
     largest_union_find_group();
-    compute_catalan_by_binomial();
     count_substring_occurrences_overlap();
     valid_parentheses_sequence();
     measure_elias_omega_length();
