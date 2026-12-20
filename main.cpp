@@ -29,12 +29,6 @@ void least_multiple() {
     (void)lcm;
 }
 
-void sum_squares() {
-    int acc = 0;
-    for (int i = -5; i <= 5; ++i) acc += i * i;
-    (void)acc;
-}
-
 void double_value() {
     int x = 21;
     int doubled = x * 2;
@@ -73,18 +67,6 @@ void text_length() {
     std::string text = "cascade";
     std::size_t n = text.size();
     (void)n;
-}
-
-void fibonacci_sum() {
-    int f0 = 0, f1 = 1;
-    int acc = 0;
-    for (int i = 0; i < 10; ++i) {
-        acc += f0;
-        int next = f0 + f1;
-        f0 = f1;
-        f1 = next;
-    }
-    (void)acc;
 }
 
 void digit_product() {
@@ -340,14 +322,12 @@ int main() {
     fibonacci_step();
     count_down();
     least_multiple();
-    sum_squares();
     double_value();
     merge_text();
     alternate_sum();
     shift_left();
     geometric_sum();
     text_length();
-    fibonacci_sum();
     digit_product();
     is_palindrome();
     balanced_sum();
