@@ -57,16 +57,6 @@ void text_length() {
     (void)n;
 }
 
-void digit_product() {
-    int n = 2345;
-    int product = 1;
-    while (n > 0) {
-        product *= (n % 10);
-        n /= 10;
-    }
-    (void)product;
-}
-
 void is_palindrome() {
     std::string text = "level";
     bool palindrome = true;
@@ -197,25 +187,6 @@ void perform_gaussian_elimination_step() {
     (void)result;
 }
 
-void largest_union_find_group() {
-    const int n = 10;
-    std::vector<int> parent(n), size(n, 1);
-    for (int i = 0; i < n; ++i) parent[i] = i;
-    std::vector<std::pair<int, int>> links = {{0, 3}, {3, 6}, {6, 9}, {1, 4}, {2, 5}, {5, 8}, {9, 1}};
-    for (auto [a, b] : links) {
-        while (parent[a] != a) a = parent[a];
-        while (parent[b] != b) b = parent[b];
-        if (a == b) continue;
-        if (size[a] < size[b]) std::swap(a, b);
-        parent[b] = a;
-        size[a] += size[b];
-    }
-    int largest = 0;
-    for (int i = 0; i < n; ++i) if (parent[i] == i && size[i] > largest) largest = size[i];
-    int result = largest;
-    (void)result;
-}
-
 void count_substring_occurrences_overlap() {
     std::string text = "aaaaa", pattern = "aa";
     int overlapping = 0, non_overlapping = 0;
@@ -296,7 +267,6 @@ int main() {
     alternate_sum();
     geometric_sum();
     text_length();
-    digit_product();
     is_palindrome();
     balanced_sum();
     leading_zeros();
@@ -309,7 +279,6 @@ int main() {
     convert_dense_to_csr();
     read_circular_buffer_blocks();
     perform_gaussian_elimination_step();
-    largest_union_find_group();
     count_substring_occurrences_overlap();
     valid_parentheses_sequence();
     measure_elias_omega_length();
