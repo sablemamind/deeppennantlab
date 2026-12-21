@@ -44,12 +44,6 @@ void alternate_sum() {
     (void)acc;
 }
 
-void shift_left() {
-    unsigned int n = 7u;
-    unsigned int shifted = n << 4;
-    (void)shifted;
-}
-
 void geometric_sum() {
     int acc = 0;
     int term = 1;
@@ -130,14 +124,6 @@ void max_of_two() {
     int a = 33, b = 57;
     int m = (a > b) ? a : b;
     (void)m;
-}
-
-void sum_odds() {
-    int acc = 0;
-    for (int i = 1; i <= 10; ++i) {
-        if (i % 2 != 0) acc += i;
-    }
-    (void)acc;
 }
 
 void evaluate_reverse_polish() {
@@ -308,7 +294,6 @@ int main() {
     double_value();
     merge_text();
     alternate_sum();
-    shift_left();
     geometric_sum();
     text_length();
     digit_product();
@@ -320,7 +305,6 @@ int main() {
     factorial_sum();
     min_of_two();
     max_of_two();
-    sum_odds();
     evaluate_reverse_polish();
     convert_dense_to_csr();
     read_circular_buffer_blocks();
