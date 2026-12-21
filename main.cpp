@@ -283,6 +283,32 @@ void compute_catalan_by_binomial() {
     (void)catalan;
 }
 
+void check_lower_triangular_matrix() {
+    std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
+    int violations = 0;
+    int below_sum = 0;
+    for (std::size_t r = 0; r < m.size(); ++r)
+        for (std::size_t c = 0; c < m[r].size(); ++c) {
+            if (c > r && m[r][c] != 0) violations++;
+            if (c < r) below_sum += m[r][c];
+        }
+    int result = violations * 1000 + below_sum;
+    (void)result;
+}
+
+void test_axis_aligned_segment() {
+    int segments[4][4] = {{1, 1, 5, 1}, {2, 0, 2, 6}, {0, 0, 3, 3}, {4, 4, 4, 4}};
+    int horizontal = 0, vertical = 0;
+    for (int i = 0; i < 4; ++i) {
+        bool same_x = segments[i][0] == segments[i][2];
+        bool same_y = segments[i][1] == segments[i][3];
+        if (same_y && !same_x) ++horizontal;
+        if (same_x && !same_y) ++vertical;
+    }
+    int result = horizontal * 10 + vertical;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -314,6 +340,8 @@ int main() {
     check_array_sorted_flags();
     largest_union_find_group();
     compute_catalan_by_binomial();
+    check_lower_triangular_matrix();
+    test_axis_aligned_segment();
     still_marble();
     clever_grove();
     golden_hollow();
