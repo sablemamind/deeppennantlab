@@ -335,6 +335,41 @@ void keyboard_row_words_filter() {
     (void)same_row.size();
 }
 
+void vigenere_encrypt_text() {
+    std::string plain = "meetmeatmidnight";
+    std::string key = "lemon";
+    std::string cipher;
+    std::size_t key_index = 0;
+    for (char c : plain) {
+        if (c >= 'a' && c <= 'z') {
+            int k = key[key_index % key.size()] - 'a';
+            cipher.push_back(static_cast<char>('a' + (c - 'a' + k) % 26));
+            ++key_index;
+        } else {
+            cipher.push_back(c);
+        }
+    }
+    (void)cipher.size();
+    (void)key_index;
+}
+
+void interpolation_search_uniform() {
+    int uniform[12] = {10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120};
+    int key = 90;
+    int lo = 0, hi = 11, probes = 0, found = -1;
+    while (lo <= hi && key >= uniform[lo] && key <= uniform[hi]) {
+        ++probes;
+        if (uniform[hi] == uniform[lo]) { if (uniform[lo] == key) found = lo; break; }
+        long span = static_cast<long>(hi - lo) * (key - uniform[lo]);
+        int pos = lo + static_cast<int>(span / (uniform[hi] - uniform[lo]));
+        if (uniform[pos] == key) { found = pos; break; }
+        if (uniform[pos] < key) lo = pos + 1;
+        else hi = pos - 1;
+    }
+    (void)probes;
+    (void)found;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -370,6 +405,8 @@ int main() {
     test_axis_aligned_segment();
     merge_strings_alternately();
     keyboard_row_words_filter();
+    vigenere_encrypt_text();
+    interpolation_search_uniform();
     still_marble();
     clever_grove();
     golden_hollow();
