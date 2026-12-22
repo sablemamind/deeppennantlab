@@ -309,6 +309,32 @@ void test_axis_aligned_segment() {
     (void)result;
 }
 
+void merge_strings_alternately() {
+    std::string word1 = "abc", word2 = "pqrxyz";
+    std::string merged;
+    std::size_t n = word1.size() > word2.size() ? word1.size() : word2.size();
+    for (std::size_t i = 0; i < n; ++i) {
+        if (i < word1.size()) merged.push_back(word1[i]);
+        if (i < word2.size()) merged.push_back(word2[i]);
+    }
+    (void)merged;
+}
+
+void keyboard_row_words_filter() {
+    std::vector<std::string> words = {"Hello", "Alaska", "Dad", "Peace", "qwerty"};
+    const std::string rows[3] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
+    std::vector<std::string> same_row;
+    for (const auto& w : words) {
+        int row_mask = 0;
+        for (char c : w) {
+            char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
+            for (int r = 0; r < 3; ++r) if (rows[r].find(lower) != std::string::npos) row_mask |= 1 << r;
+        }
+        if (row_mask == 1 || row_mask == 2 || row_mask == 4) same_row.push_back(w);
+    }
+    (void)same_row.size();
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -342,6 +368,8 @@ int main() {
     compute_catalan_by_binomial();
     check_lower_triangular_matrix();
     test_axis_aligned_segment();
+    merge_strings_alternately();
+    keyboard_row_words_filter();
     still_marble();
     clever_grove();
     golden_hollow();
