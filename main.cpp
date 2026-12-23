@@ -346,6 +346,30 @@ void interpolation_search_uniform() {
     (void)found;
 }
 
+void check_lower_triangular_matrix() {
+    std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
+    int violations = 0;
+    int below_sum = 0;
+    for (std::size_t r = 0; r < m.size(); ++r)
+        for (std::size_t c = 0; c < m[r].size(); ++c) {
+            if (c > r && m[r][c] != 0) violations++;
+            if (c < r) below_sum += m[r][c];
+        }
+    int result = violations * 1000 + below_sum;
+    (void)result;
+}
+
+void merge_strings_alternately() {
+    std::string word1 = "abc", word2 = "pqrxyz";
+    std::string merged;
+    std::size_t n = word1.size() > word2.size() ? word1.size() : word2.size();
+    for (std::size_t i = 0; i < n; ++i) {
+        if (i < word1.size()) merged.push_back(word1[i]);
+        if (i < word2.size()) merged.push_back(word2[i]);
+    }
+    (void)merged;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -381,6 +405,8 @@ int main() {
     keyboard_row_words_filter();
     vigenere_encrypt_text();
     interpolation_search_uniform();
+    check_lower_triangular_matrix();
+    merge_strings_alternately();
     still_marble();
     clever_grove();
     golden_hollow();
