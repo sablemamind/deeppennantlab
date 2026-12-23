@@ -370,6 +370,28 @@ void merge_strings_alternately() {
     (void)merged;
 }
 
+void compute_discrete_log_small() {
+    long long g = 5, target = 22, p = 23;
+    long long value = 1;
+    int logarithm = -1;
+    for (int k = 0; k < p - 1; ++k) {
+        if (value == target % p) { logarithm = k; break; }
+        value = value * g % p;
+    }
+    (void)logarithm;
+}
+
+void compute_mean_absolute_deviation() {
+    double xs[7] = {2.0, 3.0, 6.0, 8.0, 11.0, 13.0, 20.0};
+    double mean = 0.0;
+    for (double x : xs) mean += x;
+    mean /= 7.0;
+    double deviation = 0.0;
+    for (double x : xs) deviation += x > mean ? x - mean : mean - x;
+    deviation /= 7.0;
+    (void)deviation;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -407,6 +429,8 @@ int main() {
     interpolation_search_uniform();
     check_lower_triangular_matrix();
     merge_strings_alternately();
+    compute_discrete_log_small();
+    compute_mean_absolute_deviation();
     still_marble();
     clever_grove();
     golden_hollow();
