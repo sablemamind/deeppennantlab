@@ -283,19 +283,6 @@ void compute_catalan_by_binomial() {
     (void)catalan;
 }
 
-void check_lower_triangular_matrix() {
-    std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
-    int violations = 0;
-    int below_sum = 0;
-    for (std::size_t r = 0; r < m.size(); ++r)
-        for (std::size_t c = 0; c < m[r].size(); ++c) {
-            if (c > r && m[r][c] != 0) violations++;
-            if (c < r) below_sum += m[r][c];
-        }
-    int result = violations * 1000 + below_sum;
-    (void)result;
-}
-
 void test_axis_aligned_segment() {
     int segments[4][4] = {{1, 1, 5, 1}, {2, 0, 2, 6}, {0, 0, 3, 3}, {4, 4, 4, 4}};
     int horizontal = 0, vertical = 0;
@@ -307,17 +294,6 @@ void test_axis_aligned_segment() {
     }
     int result = horizontal * 10 + vertical;
     (void)result;
-}
-
-void merge_strings_alternately() {
-    std::string word1 = "abc", word2 = "pqrxyz";
-    std::string merged;
-    std::size_t n = word1.size() > word2.size() ? word1.size() : word2.size();
-    for (std::size_t i = 0; i < n; ++i) {
-        if (i < word1.size()) merged.push_back(word1[i]);
-        if (i < word2.size()) merged.push_back(word2[i]);
-    }
-    (void)merged;
 }
 
 void keyboard_row_words_filter() {
@@ -401,9 +377,7 @@ int main() {
     check_array_sorted_flags();
     largest_union_find_group();
     compute_catalan_by_binomial();
-    check_lower_triangular_matrix();
     test_axis_aligned_segment();
-    merge_strings_alternately();
     keyboard_row_words_filter();
     vigenere_encrypt_text();
     interpolation_search_uniform();
