@@ -358,6 +358,29 @@ void compute_mean_absolute_deviation() {
     (void)deviation;
 }
 
+void compute_catalan_by_binomial() {
+    int n = 10;
+    long long binom = 1;
+    for (int k = 1; k <= n; ++k) {
+        binom = binom * (2 * n - k + 1) / k;
+    }
+    long long catalan = binom / (n + 1);
+    (void)catalan;
+}
+
+void check_lower_triangular_matrix() {
+    std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
+    int violations = 0;
+    int below_sum = 0;
+    for (std::size_t r = 0; r < m.size(); ++r)
+        for (std::size_t c = 0; c < m[r].size(); ++c) {
+            if (c > r && m[r][c] != 0) violations++;
+            if (c < r) below_sum += m[r][c];
+        }
+    int result = violations * 1000 + below_sum;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -394,6 +417,8 @@ int main() {
     interpolation_search_uniform();
     compute_discrete_log_small();
     compute_mean_absolute_deviation();
+    compute_catalan_by_binomial();
+    check_lower_triangular_matrix();
     still_marble();
     clever_grove();
     golden_hollow();
