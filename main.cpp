@@ -381,6 +381,35 @@ void check_lower_triangular_matrix() {
     (void)result;
 }
 
+void merge_strings_alternately() {
+    std::string word1 = "abc", word2 = "pqrxyz";
+    std::string merged;
+    std::size_t n = word1.size() > word2.size() ? word1.size() : word2.size();
+    for (std::size_t i = 0; i < n; ++i) {
+        if (i < word1.size()) merged.push_back(word1[i]);
+        if (i < word2.size()) merged.push_back(word2[i]);
+    }
+    (void)merged;
+}
+
+void detect_life_still_life() {
+    std::vector<std::string> block = {"....", ".##.", ".##.", "...."};
+    int stable_cells = 0;
+    for (int r = 0; r < 4; ++r)
+        for (int c = 0; c < 4; ++c) {
+            int neighbours = 0;
+            for (int dr = -1; dr <= 1; ++dr)
+                for (int dc = -1; dc <= 1; ++dc) {
+                    int rr = r + dr, cc = c + dc;
+                    if ((dr || dc) && rr >= 0 && rr < 4 && cc >= 0 && cc < 4 && block[rr][cc] == '#') neighbours++;
+                }
+            char upcoming = (neighbours == 3 || (block[r][c] == '#' && neighbours == 2)) ? '#' : '.';
+            if (upcoming == block[r][c]) stable_cells++;
+        }
+    int result = stable_cells;
+    (void)result;
+}
+
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -419,6 +448,8 @@ int main() {
     compute_mean_absolute_deviation();
     compute_catalan_by_binomial();
     check_lower_triangular_matrix();
+    merge_strings_alternately();
+    detect_life_still_life();
     still_marble();
     clever_grove();
     golden_hollow();
