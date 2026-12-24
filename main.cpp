@@ -273,16 +273,6 @@ void largest_union_find_group() {
     (void)result;
 }
 
-void compute_catalan_by_binomial() {
-    int n = 10;
-    long long binom = 1;
-    for (int k = 1; k <= n; ++k) {
-        binom = binom * (2 * n - k + 1) / k;
-    }
-    long long catalan = binom / (n + 1);
-    (void)catalan;
-}
-
 void test_axis_aligned_segment() {
     int segments[4][4] = {{1, 1, 5, 1}, {2, 0, 2, 6}, {0, 0, 3, 3}, {4, 4, 4, 4}};
     int horizontal = 0, vertical = 0;
@@ -398,7 +388,6 @@ int main() {
     measure_elias_omega_length();
     check_array_sorted_flags();
     largest_union_find_group();
-    compute_catalan_by_binomial();
     test_axis_aligned_segment();
     keyboard_row_words_filter();
     vigenere_encrypt_text();
