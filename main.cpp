@@ -381,17 +381,6 @@ void check_lower_triangular_matrix() {
     (void)result;
 }
 
-void merge_strings_alternately() {
-    std::string word1 = "abc", word2 = "pqrxyz";
-    std::string merged;
-    std::size_t n = word1.size() > word2.size() ? word1.size() : word2.size();
-    for (std::size_t i = 0; i < n; ++i) {
-        if (i < word1.size()) merged.push_back(word1[i]);
-        if (i < word2.size()) merged.push_back(word2[i]);
-    }
-    (void)merged;
-}
-
 void detect_life_still_life() {
     std::vector<std::string> block = {"....", ".##.", ".##.", "...."};
     int stable_cells = 0;
@@ -448,7 +437,6 @@ int main() {
     compute_mean_absolute_deviation();
     compute_catalan_by_binomial();
     check_lower_triangular_matrix();
-    merge_strings_alternately();
     detect_life_still_life();
     still_marble();
     clever_grove();
