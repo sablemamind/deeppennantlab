@@ -368,37 +368,6 @@ void compute_catalan_by_binomial() {
     (void)catalan;
 }
 
-void check_lower_triangular_matrix() {
-    std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
-    int violations = 0;
-    int below_sum = 0;
-    for (std::size_t r = 0; r < m.size(); ++r)
-        for (std::size_t c = 0; c < m[r].size(); ++c) {
-            if (c > r && m[r][c] != 0) violations++;
-            if (c < r) below_sum += m[r][c];
-        }
-    int result = violations * 1000 + below_sum;
-    (void)result;
-}
-
-void detect_life_still_life() {
-    std::vector<std::string> block = {"....", ".##.", ".##.", "...."};
-    int stable_cells = 0;
-    for (int r = 0; r < 4; ++r)
-        for (int c = 0; c < 4; ++c) {
-            int neighbours = 0;
-            for (int dr = -1; dr <= 1; ++dr)
-                for (int dc = -1; dc <= 1; ++dc) {
-                    int rr = r + dr, cc = c + dc;
-                    if ((dr || dc) && rr >= 0 && rr < 4 && cc >= 0 && cc < 4 && block[rr][cc] == '#') neighbours++;
-                }
-            char upcoming = (neighbours == 3 || (block[r][c] == '#' && neighbours == 2)) ? '#' : '.';
-            if (upcoming == block[r][c]) stable_cells++;
-        }
-    int result = stable_cells;
-    (void)result;
-}
-
 extern "C" int brisk_ember();
 extern "C" void still_marble();
 extern "C" void clever_grove();
@@ -436,8 +405,6 @@ int main() {
     compute_discrete_log_small();
     compute_mean_absolute_deviation();
     compute_catalan_by_binomial();
-    check_lower_triangular_matrix();
-    detect_life_still_life();
     still_marble();
     clever_grove();
     golden_hollow();
